@@ -1,0 +1,13 @@
+# Named, not taken from the distribution, as a release builds the zips without
+# installing this package.
+project = "tpchgen-lambda"
+workspace = "../rust"
+release_url = "https://github.com/tomwhite/tpchgen-lambda/releases/download/v{version}"
+
+[functions.generate]
+memory = 3538
+timeout = 900
+
+[[functions.generate.bucket_access]]
+action = ["s3:PutObject", "s3:AbortMultipartUpload"]
+resource = "arn:aws:s3:::{bucket}/*"

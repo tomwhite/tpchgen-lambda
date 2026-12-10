@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+rust/target/
+# Written by a release build, for its wheel to carry.
+tpchgen_lambda/*.sha256

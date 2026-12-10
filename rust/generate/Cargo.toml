@@ -1,0 +1,15 @@
+[package]
+name = "generate"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+lambda_runtime = "1.0.1"
+object_store = { version = "0.14", features = ["aws"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt-multi-thread"] }
+tpcgen-cli = { version = "4", default-features = false }
+url = "2"
+
+[dev-dependencies]
+serde_json = "1"
