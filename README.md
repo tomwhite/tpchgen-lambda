@@ -12,7 +12,7 @@ the latest release, in the bucket's region:
 
 ```shell
 export UV_FIND_LINKS=https://github.com/tomwhite/tpchgen-lambda/releases/expanded_assets/v0.1.0.dev1
-uvx tpchgen-lambda deploy --allow-bucket <bucket>
+uvx --python 3.12 tpchgen-lambda deploy --allow-bucket <bucket>
 ```
 
 `--allow-bucket` lets the worker write to the bucket. It takes the bucket's
@@ -20,7 +20,7 @@ name, not its `s3://` URL. Then generate, here every table at scale factor
 10:
 
 ```shell
-uvx tpchgen-lambda generate -s 10 -p 10 -o s3://<bucket>/tpch_parquet/scale_factor=10/
+uvx --python 3.12 tpchgen-lambda generate -s 10 -p 10 -o s3://<bucket>/tpch_parquet/scale_factor=10/
 ```
 
 The output path follows the naming of
