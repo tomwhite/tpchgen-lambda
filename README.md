@@ -17,11 +17,16 @@ uvx --python 3.12 tpchgen-lambda deploy --allow-bucket <bucket>
 
 `--allow-bucket` lets the worker write to the bucket. It takes the bucket's
 name, not its `s3://` URL. Then generate, here every table at scale factor
-10:
+100:
 
 ```shell
-uvx --python 3.12 tpchgen-lambda generate -s 10 -p 10 -o s3://<bucket>/tpch_parquet/scale_factor=10/
+uvx --python 3.12 tpchgen-lambda generate -s 100 -p 100 --row-group-bytes 64MB \
+  -o s3://<bucket>/tpch_parquet/scale_factor=100/
 ```
+
+`--row-group-bytes 64MB` makes row groups of about 64 MB, uncompressed,
+rather than tpchgen-cli's 8 MB, so a query engine reading the files makes
+fewer requests per file.
 
 The output path follows the naming of
 [DataFusion Distributed](https://github.com/datafusion-contrib/datafusion-distributed)'s
