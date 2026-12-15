@@ -96,6 +96,22 @@ uv run tpchgen-lambda generate --local -s 0.1 -T lineitem -p 4 -o file:///tmp/tp
 `rust/Cargo.lock` pins `parquet` to the version the `tpchgen-cli` release
 was built with: a different one writes a different footer.
 
+## Releasing
+
+Set the version in `pyproject.toml`, run `uv lock`, update the version in
+the quickstart's `UV_FIND_LINKS`, and push a tag of the same version
+prefixed with `v`, such as `v0.1.0.dev2`. The release workflow checks the
+tag matches `pyproject.toml`, builds the dispatcher and `generate` zips with
+`python -m map_lambda.deploy build`, and then one pure-Python wheel, with
+the zips' checksums in it (in `tpchgen_lambda/deploy.sha256`), so `deploy`
+deploys only the zips it was released with. It attaches them all to a
+GitHub release, marked as a pre-release for a dev, alpha, beta or release
+candidate version. It builds with no caches, and with the Rust toolchain,
+Zig and cargo lambda at pinned versions. It attests every zip and wheel it
+attaches, so `gh attestation verify <file> --repo tomwhite/tpchgen-lambda`
+checks a file came from this workflow. There is no PyPI release: `uvx`
+finds the wheel through `UV_FIND_LINKS`.
+
 ## AI usage
 
 Code and tests were written with AI assistance from Claude.
