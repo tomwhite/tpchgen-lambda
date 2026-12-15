@@ -118,9 +118,14 @@ fn store(output: &str) -> Result<(Arc<dyn ObjectStore>, ObjectPath), Error> {
     Ok((store, prefix))
 }
 
+/// Large, as every part uploads at once into one prefix, which S3
+/// throttles (`SlowDown`) at a few thousand requests a second. Up to 8 are
+/// buffered at once, well within the Lambda's memory.
+const UPLOAD_PART_BYTES: usize = 100 * 1024 * 1024;
+
 async fn upload(local: &Path, store: Arc<dyn ObjectStore>, key: &ObjectPath) -> Result<u64, Error> {
     let mut file = tokio::fs::File::open(local).await?;
-    let mut writer = BufWriter::new(store, key.clone());
+    let mut writer = BufWriter::with_capacity(store, key.clone(), UPLOAD_PART_BYTES);
     let bytes = tokio::io::copy(&mut file, &mut writer).await?;
     writer.shutdown().await?;
     Ok(bytes)
