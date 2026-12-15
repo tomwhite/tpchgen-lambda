@@ -14,7 +14,7 @@ This needs [uv](https://docs.astral.sh/uv/), AWS credentials, found as the
 the latest release, in the bucket's region:
 
 ```shell
-export UV_FIND_LINKS=https://github.com/tomwhite/tpchgen-lambda/releases/expanded_assets/v0.1.0.dev1
+export UV_FIND_LINKS=https://github.com/tomwhite/tpchgen-lambda/releases/expanded_assets/v0.1.0.dev2
 uvx --python 3.12 tpchgen-lambda deploy --allow-bucket <bucket>
 ```
 

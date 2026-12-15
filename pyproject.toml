@@ -1,6 +1,6 @@
 [project]
 name = "tpchgen-lambda"
-version = "0.1.0.dev1"
+version = "0.1.0.dev2"
 description = "Generate TPC-H data as Parquet on AWS Lambda, with tpchgen-cli's generator"
 authors = [
     { name = "Tom White", email = "tom.e.white@gmail.com" }
