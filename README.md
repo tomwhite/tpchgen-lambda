@@ -2,6 +2,9 @@
 
 Generate TPC-H data on S3 in parallel using AWS Lambda.
 
+The `lineitem` table at scale factor 1000, 1,000 Parquet files and 240 GB,
+was generated in 12 seconds, by 1,000 Lambda invocations.
+
 The data is generated using [tpchgen-cli](https://github.com/datafusion-contrib/tpcgen-rs) run in parallel using [map-lambda](https://github.com/tomwhite/map-lambda). This ensures the files are byte-identical to the ones `tpchgen-cli parquet --parts N` writes. Nothing is generated or uploaded from your machine.
 
 ## Quickstart
